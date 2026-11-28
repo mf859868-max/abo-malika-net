@@ -122,7 +122,19 @@
         <h3 class="text-xl sm:text-2xl font-black text-white">باقات فودافون فليكس</h3>
         <p class="text-slate-400 text-xs sm:text-sm">استمتع بأقوى باقات فليكس مع متابعة مستمرة</p>
       </div>
-      <div id="vodafone-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Vodafone Conditions Box -->
+      <div class="bg-red-950/35 border border-red-500/40 rounded-2xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center gap-2 text-red-400 font-black text-sm">
+          <span>⚠️ شروط تفعيل باقات فودافون فليكس:</span>
+        </div>
+        <ul class="text-slate-200 text-xs sm:text-sm space-y-1.5 list-disc list-inside">
+          <li>ألا يكون على الرقم أي مديونية (سلفني شكراً أو مستحقات سابقة).</li>
+          <li>التفعيل يتم عن طريق <strong>الرقم وباسورد تطبيق أنا فودافون (Ana Vodafone)</strong>.</li>
+        </ul>
+      </div>
+
+      <div id="vodafone-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- 4. WE Home Internet (Paused) -->
@@ -225,9 +237,8 @@
     ];
 
     const vodafoneData = [
-      { name: "فليكس 70", details: "باقة فليكس الشهرية", price: "95 جنيه" },
-      { name: "فليكس 100", details: "باقة فليكس الشهرية", price: "135 جنيه" },
-      { name: "فليكس 150", details: "باقة فليكس الشهرية", price: "195 جنيه" }
+      { name: "باقة 5,200 فليكس", details: "بدون مديونية - التفعيل بالرقم وباسورد أنا فودافون", price: "120 جنيه" },
+      { name: "باقة 10,400 فليكس", details: "بدون مديونية - التفعيل بالرقم وباسورد أنا فودافون", price: "230 جنيه" }
     ];
 
     let currentEtisalatDay = "1";
