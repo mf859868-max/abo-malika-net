@@ -48,7 +48,7 @@
         أبو مليكة لخدمات المحمول والإنترنت
       </h2>
       <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6">
-        اختر باقتك من عروض اتصالات (يوم 1 أو يوم 15) أو باقات خطوط WE أو فودافون فليكس، وابعث طلبك مباشرة بضغطة زر.
+        اختر باقتك من عروض اتصالات (يوم 1 أو يوم 15) أو باقات خطوط WE أو فودافون (فليكس / ريد)، وابعث طلبك مباشرة بضغطة زر.
       </p>
 
       <!-- Quick Navigation Tabs -->
@@ -56,6 +56,7 @@
         <a href="#etisalat-section" class="bg-lime-600 hover:bg-lime-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">عروض اتصالات</a>
         <a href="#we-mobile-section" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">باقات خطوط WE</a>
         <a href="#vodafone-section" class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">فودافون فليكس</a>
+        <a href="#vodafone-red-section" class="bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">فودافون ريد</a>
         <a href="#we-home-section" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">وي إنترنت أرضي</a>
       </div>
     </div>
@@ -123,7 +124,7 @@
         <p class="text-slate-400 text-xs sm:text-sm">استمتع بأقوى باقات فليكس مع متابعة مستمرة</p>
       </div>
 
-      <!-- Vodafone Conditions Box -->
+      <!-- Vodafone Flex Conditions Box -->
       <div class="bg-red-950/35 border border-red-500/40 rounded-2xl p-4 sm:p-5 space-y-2">
         <div class="flex items-center gap-2 text-red-400 font-black text-sm">
           <span>⚠️ شروط تفعيل باقات فودافون فليكس:</span>
@@ -137,7 +138,36 @@
       <div id="vodafone-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- 4. WE Home Internet (Paused) -->
+    <!-- 4. Vodafone Red Section -->
+    <section id="vodafone-red-section" class="space-y-5">
+      <div class="border-r-4 border-rose-500 pr-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-white">عروض فودافون ريد (أفراد يمنيين)</h3>
+          <p class="text-slate-400 text-xs sm:text-sm">باقات ريد أفراد — التفعيل والتجديد يوم 25 من كل شهر</p>
+        </div>
+        <span class="bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded-full">
+          التفعيل يوم 25 فقط من كل شهر
+        </span>
+      </div>
+
+      <!-- Vodafone Red Conditions Box -->
+      <div class="bg-rose-950/40 border border-rose-500/40 rounded-2xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center gap-2 text-rose-300 font-black text-sm">
+          <span>⚠️ شروط ومطلوب تفعيل فودافون ريد:</span>
+        </div>
+        <ul class="text-slate-200 text-xs sm:text-sm space-y-1.5 list-disc list-inside">
+          <li>التفعيل والتجديد <strong>يوم 25 فقط من كل شهر</strong>.</li>
+          <li>الخط يكون باسمك وعلى <strong>نظام 15 قرش</strong>، وألا يكون عليك أي مديونية أو استلاف.</li>
+          <li>التفعيل يتم عن طريق <strong>الرقم + باسورد تطبيق أنا فودافون (Ana Vodafone)</strong>.</li>
+          <li>ينزل عليك فاتورة <strong>23 جنيه كل 6 شهور</strong>.</li>
+          <li><strong>الدقيقة بدقيقة</strong> لأي شبكة، و<strong>الميجا بميجا</strong> لأي موقع.</li>
+        </ul>
+      </div>
+
+      <div id="vodafone-red-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 5. WE Home Internet (Paused) -->
     <section id="we-home-section" class="space-y-4">
       <div class="border-r-4 border-slate-600 pr-3 flex items-center justify-between">
         <div>
@@ -245,6 +275,14 @@
       { name: "باقة 10,400 فليكس", details: "بدون مديونية - التفعيل بالرقم وباسورد أنا فودافون", price: "230 جنيه" }
     ];
 
+    const vodafoneRedData = [
+      { name: "باقة 20 جيجا + 1500 دقيقة", details: "تفعيل وتجديد يوم 25 من كل شهر - الدقيقة بدقيقة والميجا بميجا", price: "380 جنيه" },
+      { name: "باقة 30 جيجا + 1500 دقيقة", details: "تفعيل وتجديد يوم 25 من كل شهر - الدقيقة بدقيقة والميجا بميجا", price: "470 جنيه" },
+      { name: "باقة 40 جيجا + 1500 دقيقة", details: "تفعيل وتجديد يوم 25 من كل شهر - الدقيقة بدقيقة والميجا بميجا", price: "550 جنيه" },
+      { name: "باقة 50 جيجا + 2000 دقيقة", details: "تفعيل وتجديد يوم 25 من كل شهر - الدقيقة بدقيقة والميجا بميجا", price: "640 جنيه" },
+      { name: "باقة 60 جيجا + 2000 دقيقة", details: "تفعيل وتجديد يوم 25 من كل شهر - الدقيقة بدقيقة والميجا بميجا", price: "730 جنيه" }
+    ];
+
     let currentEtisalatDay = "1";
     let selectedOrder = { network: "", pkg: "", price: "" };
 
@@ -336,6 +374,7 @@
     switchEtisalat("1");
     renderCards("we-cards", weData, "باقات خطوط WE", "bg-purple-500/20 text-purple-300");
     renderCards("vodafone-cards", vodafoneData, "فودافون فليكس", "bg-red-500/20 text-red-300");
+    renderCards("vodafone-red-cards", vodafoneRedData, "فودافون ريد أفراد", "bg-rose-500/20 text-rose-300");
   </script>
 </body>
 </html>
