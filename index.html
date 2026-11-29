@@ -4,334 +4,936 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أبو مليكة لخدمات المحمول والإنترنت | باقات وعروض</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * { font-family: 'Cairo', sans-serif; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    .tab-btn.active { background: #10b981; color: #fff; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
-    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25); }
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --text: #162420;
+      --muted: #5a6d67;
+      --border: #dce6e2;
+      --etisalat: #5da92f;
+      --etisalat-dark: #3d7a1a;
+      --we: #6b21a8;
+      --we-dark: #4c1d95;
+      --vodafone: #dc2626;
+      --vodafone-dark: #991b1b;
+      --accent: #0f766e;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .phone-btn {
+      background: #22c55e;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .phone-btn:hover {
+      background: #16a34a;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      color: #fff;
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 22px;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .quick-nav a {
+      background: #fff;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      transition: 0.2s;
+    }
+
+    .quick-nav a:hover {
+      transform: translateY(-2px);
+      background: #f0fdf4;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    /* Special Offer */
+    .special-card {
+      background: linear-gradient(135deg, #4c1d95 0%, #6b21a8 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 34px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border: 2px solid #a855f7;
+    }
+
+    .special-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tag-yellow {
+      background: #facc15;
+      color: #1e1b4b;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .tag-light {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .special-info h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .special-info p {
+      color: #e9d5ff;
+      font-size: 0.95rem;
+    }
+
+    .special-action {
+      background: rgba(255,255,255,0.12);
+      padding: 16px 22px;
+      border-radius: 14px;
+      text-align: center;
+      min-width: 210px;
+    }
+
+    .special-action small {
+      display: block;
+      color: #e9d5ff;
+      font-size: 0.85rem;
+    }
+
+    .special-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #facc15;
+      margin: 2px 0 10px;
+    }
+
+    /* Section Header */
+    .section {
+      margin-bottom: 42px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .badge-etisalat { background: #dcfce7; color: #166534; }
+    .badge-we { background: #f3e8ff; color: #6b21a8; }
+    .badge-vodafone { background: #fee2e2; color: #991b1b; }
+
+    .section-head h3 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Tabs for Etisalat */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border: 2px solid var(--etisalat);
+      background: #fff;
+      color: var(--etisalat-dark);
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--etisalat);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(93, 169, 47, 0.3);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.09);
+    }
+
+    .pkg-card.etisalat { border-top: 5px solid var(--etisalat); }
+    .pkg-card.we { border-top: 5px solid var(--we); }
+    .pkg-card.vodafone { border-top: 5px solid var(--vodafone); }
+
+    .pkg-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 50px;
+    }
+
+    .pkg-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .pkg-sub {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .pkg-price-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .pkg-price {
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .etisalat .pkg-price { color: var(--etisalat-dark); }
+    .we .pkg-price { color: var(--we); }
+    .vodafone .pkg-price { color: var(--vodafone); }
+
+    .order-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-etisalat { background: var(--etisalat); }
+    .btn-etisalat:hover { background: var(--etisalat-dark); }
+
+    .btn-we { background: var(--we); }
+    .btn-we:hover { background: var(--we-dark); }
+
+    .btn-vodafone { background: var(--vodafone); }
+    .btn-vodafone:hover { background: var(--vodafone-dark); }
+
+    .btn-yellow { background: #facc15; color: #1e1b4b; }
+    .btn-yellow:hover { background: #eab308; }
+
+    /* Conditions Box */
+    .conditions-box {
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border-right: 5px solid var(--etisalat);
+      box-shadow: var(--shadow);
+    }
+
+    .conditions-box.vodafone-cond {
+      border-right-color: var(--vodafone);
+      background: #fef2f2;
+    }
+
+    .conditions-box h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .conditions-box ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .conditions-box li {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Paused Section */
+    .paused-box {
+      background: #fff;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .paused-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #4ade80;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal h4 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .summary-row span:last-child {
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--etisalat);
+    }
+
+    .error-msg {
+      color: #dc2626;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .whatsapp-submit {
+      width: 100%;
+      background: #22c55e;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .whatsapp-submit:hover {
+      background: #16a34a;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-white min-h-screen flex flex-col">
+<body>
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center font-black text-lg shadow-lg">
-          أم
-        </div>
-        <div>
-          <h1 class="font-extrabold text-base sm:text-lg text-white leading-tight">أبو مليكة لخدمات المحمول والإنترنت</h1>
-          <p class="text-[11px] text-emerald-400">باقات وعروض لجميع الشبكات (WE - اتصالات - فودافون)</p>
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-logo">أم</div>
+        <div class="brand-title">
+          <h1>أبو مليكة لخدمات المحمول والإنترنت</h1>
+          <p>باقات وعروض لجميع الشبكات (WE - اتصالات - فودافون)</p>
         </div>
       </div>
-      <a href="https://wa.me/201012501131?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%A8%D9%88%20%D9%85%D9%84%D9%8A%D9%83%D8%A9%D8%8C%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA"
-         target="_blank"
-         class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow transition">
-        <span>📱 01012501131</span>
-      </a>
+      <a class="phone-btn" href="https://wa.me/201012501131" target="_blank">📱 01012501131</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-b border-slate-800/80 py-10 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3.5 py-1 rounded-full mb-3">
-        تأكيد فوري للطلبات عبر واتساب - أسعار مميزة لجميع الشبكات
-      </span>
-      <h2 class="text-2xl sm:text-4xl font-black text-white mb-3 leading-snug">
-        أبو مليكة لخدمات المحمول والإنترنت
-      </h2>
-      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6">
-        اختر باقتك من عروض اتصالات (يوم 1 أو يوم 15) أو باقات خطوط WE أو فودافون فليكس، وابعث طلبك مباشرة بضغطة زر.
-      </p>
-
-      <!-- Quick Navigation Tabs -->
-      <div class="flex flex-wrap justify-center gap-2">
-        <a href="#etisalat-section" class="bg-lime-600 hover:bg-lime-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">عروض اتصالات</a>
-        <a href="#we-mobile-section" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">باقات خطوط WE</a>
-        <a href="#vodafone-section" class="bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">فودافون فليكس</a>
-        <a href="#we-home-section" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">وي إنترنت أرضي</a>
-      </div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">تأكيد فوري للطلبات عبر واتساب - أسعار مميزة لجميع الشبكات</div>
+    <h2>أبو مليكة لخدمات المحمول والإنترنت</h2>
+    <p>اختر باقتك من عروض اتصالات (يوم 1 أو يوم 15) أو باقات خطوط WE أو فودافون فليكس، وابعث طلبك مباشرة بضغطة زر.</p>
+    <div class="quick-nav">
+      <a href="#etisalat">عروض اتصالات</a>
+      <a href="#we">باقات خطوط WE</a>
+      <a href="#vodafone">فودافون فليكس</a>
+      <a href="#landline">وي إنترنت أرضي</a>
     </div>
   </section>
 
-  <!-- Main Content -->
-  <main class="max-w-5xl mx-auto w-full px-4 py-8 space-y-12 flex-1">
+  <main class="container">
 
-    <!-- Special WE Offer Banner -->
-    <section class="bg-gradient-to-r from-purple-900/60 via-indigo-900/50 to-slate-900 border border-purple-500/40 rounded-2xl p-5 sm:p-6 shadow-xl">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-1.5">
-            <span class="bg-amber-400 text-slate-950 text-xs font-black px-2.5 py-0.5 rounded-md">عرض خاص لفترة محدودة</span>
-            <span class="text-purple-300 text-xs font-bold">تجديد يوم 1 بالشهر</span>
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-white">عرض خاص - باقة 20 جيجا (لا باقات - أرقام جديدة - تجديد يوم واحد)</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1">عرض خاص للأرقام الجديدة من شركة WE — المتابعة على الواتس وتجديد شهري.</p>
+    <!-- Special Offer -->
+    <div class="special-card">
+      <div class="special-info">
+        <div class="special-tags">
+          <span class="tag-yellow">عرض خاص لفترة محدودة</span>
+          <span class="tag-light">تجديد يوم 1 بالشهر</span>
         </div>
-        <div class="bg-slate-950/80 border border-purple-500/30 rounded-xl p-4 text-center min-w-[170px]">
-          <div class="text-xs text-slate-400">السعر الشهري</div>
-          <div class="text-3xl font-black text-amber-400 my-1">270 <span class="text-sm font-bold">جنيه</span></div>
-          <button type="button" onclick="openOrderModal('WE - عرض خاص', 'باقة 20 جيجا (أرقام جديدة - تجديد يوم 1)', '270 جنيه')"
-                  class="w-full mt-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs py-2 px-4 rounded-lg transition">
-            اطلب العرض الآن
-          </button>
-        </div>
+        <h3>عرض خاص - باقة 20 جيجا (أرقام جديدة - تجديد يوم 1)</h3>
+        <p>عرض خاص للأرقام الجديدة من شركة WE — المتابعة على الواتس وتجديد شهري.</p>
       </div>
-    </section>
+      <div class="special-action">
+        <small>السعر الشهري</small>
+        <div class="special-price">270 جنيه</div>
+        <button class="order-btn btn-yellow" onclick="openOrder('عرض خاص WE (أرقام جديدة)', 'باقة 20 جيجا - تجديد يوم 1', '270 جنيه')">اطلب العرض الآن</button>
+      </div>
+    </div>
 
-    <!-- 1. Etisalat Section -->
-    <section id="etisalat-section" class="space-y-5">
-      <div class="bg-gradient-to-r from-lime-700 to-emerald-800 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-        <div>
-          <span class="bg-black/25 text-lime-200 text-xs font-bold px-3 py-1 rounded-full">شبكة اتصالات - إميرالد / حكاية</span>
-          <h3 class="text-xl sm:text-2xl font-black text-white mt-2">عروض باقات اتصالات</h3>
-          <p class="text-lime-100 text-xs sm:text-sm">اختر موعد التجديد المناسب لخطك (يوم 1 أو يوم 15 في الشهر) لعرض الأسعار.</p>
-        </div>
-        <div class="bg-slate-950/60 p-1.5 rounded-xl flex gap-1.5 border border-white/10">
-          <button type="button" id="btn-eti-1" onclick="switchEtisalat('1')" class="tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
-            تجديد يوم 1
-          </button>
-          <button type="button" id="btn-eti-15" onclick="switchEtisalat('15')" class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-200 transition">
-            تجديد يوم 15
-          </button>
-        </div>
+    <!-- Etisalat Section -->
+    <section id="etisalat" class="section">
+      <div class="section-head">
+        <span class="section-badge badge-etisalat">شبكة اتصالات - إميرالد / أهلاً</span>
+        <h3>عروض باقات اتصالات</h3>
+        <p>اختر موعد التجديد المناسب لخطك (يوم 1 أو يوم 15 في الشهر) لعرض الأسعار.</p>
       </div>
 
-      <div id="etisalat-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- 2. WE Mobile Section -->
-    <section id="we-mobile-section" class="space-y-5">
-      <div class="border-r-4 border-purple-500 pr-3">
-        <h3 class="text-xl sm:text-2xl font-black text-white">باقات خطوط WE المميزة</h3>
-        <p class="text-slate-400 text-xs sm:text-sm">باقات إنترنت ودقائق لكل الشبكات بأسعار شاملة</p>
-      </div>
-      <div id="we-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-    </section>
-
-    <!-- 3. Vodafone Flex Section -->
-    <section id="vodafone-section" class="space-y-5">
-      <div class="border-r-4 border-red-500 pr-3">
-        <h3 class="text-xl sm:text-2xl font-black text-white">باقات فودافون فليكس</h3>
-        <p class="text-slate-400 text-xs sm:text-sm">استمتع بأقوى باقات فليكس مع متابعة مستمرة</p>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-15" onclick="switchEtisalat('15')">تجديد يوم 15</button>
+        <button class="tab-btn" id="tab-1" onclick="switchEtisalat('1')">تجديد يوم 1</button>
       </div>
 
-      <!-- Vodafone Conditions Box -->
-      <div class="bg-red-950/35 border border-red-500/40 rounded-2xl p-4 sm:p-5 space-y-2">
-        <div class="flex items-center gap-2 text-red-400 font-black text-sm">
-          <span>⚠️ شروط تفعيل باقات فودافون فليكس:</span>
-        </div>
-        <ul class="text-slate-200 text-xs sm:text-sm space-y-1.5 list-disc list-inside">
-          <li>ألا يكون على الرقم أي مديونية (سلفني شكراً أو مستحقات سابقة).</li>
-          <li>التفعيل يتم عن طريق <strong>الرقم وباسورد تطبيق أنا فودافون (Ana Vodafone)</strong>.</li>
+      <div class="grid" id="etisalat-grid"></div>
+
+      <div class="conditions-box">
+        <h4>📋 شروط تفعيل باقات اتصالات:</h4>
+        <ul>
+          <li>1- الخط يكون باسمك.</li>
+          <li>2- الخط يكون على نظام أهلاً.</li>
+          <li>3- بينزلك ضريبة 15 جنيه.</li>
+          <li>4- خطك بيتحول فاتورة.</li>
+          <li>5- ميجا بميجا ودقيقة بدقيقة لأي شبكة.</li>
+          <li>📅 تفعيل يوم 1 أو يوم 15 من كل شهر.</li>
         </ul>
       </div>
-
-      <div id="vodafone-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- 4. WE Home Internet (Paused) -->
-    <section id="we-home-section" class="space-y-4">
-      <div class="border-r-4 border-slate-600 pr-3 flex items-center justify-between">
-        <div>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-300">باقات الإنترنت الأرضي (WE)</h3>
-          <p class="text-slate-500 text-xs sm:text-sm">شحن وتجديد باقات الإنترنت المنزلي</p>
-        </div>
-        <span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full">
-          متوقف مؤقتاً
-        </span>
+    <!-- WE Section -->
+    <section id="we" class="section">
+      <div class="section-head">
+        <span class="section-badge badge-we">شبكة WE</span>
+        <h3>باقات خطوط WE المميزة</h3>
+        <p>باقات إنترنت ودقائق لكل الشبكات بأسعار شاملة</p>
       </div>
-      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 text-center">
-        <p class="text-slate-300 font-bold text-sm sm:text-base">قسم الإنترنت الأرضي متوقف حالياً عن استقبال الطلبات وسيتم تفعيله قريباً.</p>
-        <p class="text-slate-500 text-xs mt-1">للاستفسار عن موعد التفعيل تواصل معنا على واتساب: 01012501131</p>
+
+      <div class="grid">
+        <div class="pkg-card we">
+          <div>
+            <div class="pkg-title">20 جيجا</div>
+            <div class="pkg-sub">+ 1500 دقيقة لكل الشبكات</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">285 جنيه</span></div>
+            <button class="order-btn btn-we" onclick="openOrder('خطوط WE', '20 جيجا + 1500 دقيقة', '285 جنيه')">اطلب الباقة</button>
+          </div>
+        </div>
+
+        <div class="pkg-card we">
+          <div>
+            <div class="pkg-title">30 جيجا</div>
+            <div class="pkg-sub">+ 1500 دقيقة لكل الشبكات</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">335 جنيه</span></div>
+            <button class="order-btn btn-we" onclick="openOrder('خطوط WE', '30 جيجا + 1500 دقيقة', '335 جنيه')">اطلب الباقة</button>
+          </div>
+        </div>
+
+        <div class="pkg-card we">
+          <div>
+            <div class="pkg-title">40 جيجا</div>
+            <div class="pkg-sub">+ 2000 دقيقة لكل الشبكات</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">425 جنيه</span></div>
+            <button class="order-btn btn-we" onclick="openOrder('خطوط WE', '40 جيجا + 2000 دقيقة', '425 جنيه')">اطلب الباقة</button>
+          </div>
+        </div>
+
+        <div class="pkg-card we">
+          <div>
+            <div class="pkg-title">50 جيجا</div>
+            <div class="pkg-sub">+ 2000 دقيقة لكل الشبكات</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">500 جنيه</span></div>
+            <button class="order-btn btn-we" onclick="openOrder('خطوط WE', '50 جيجا + 2000 دقيقة', '500 جنيه')">اطلب الباقة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vodafone Section -->
+    <section id="vodafone" class="section">
+      <div class="section-head">
+        <span class="section-badge badge-vodafone">شبكة فودافون</span>
+        <h3>باقات فودافون فليكس</h3>
+        <p>استمتع بأقوى باقات فليكس مع متابعة مستمرة</p>
+      </div>
+
+      <div class="grid">
+        <div class="pkg-card vodafone">
+          <div>
+            <div class="pkg-title">فليكس 70</div>
+            <div class="pkg-sub">تفعيل ومتابعة شهرية</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">تواصل للسعر</span></div>
+            <button class="order-btn btn-vodafone" onclick="openOrder('فودافون فليكس', 'باقة فليكس 70', 'حسب العرض الحالي')">اطلب الباقة</button>
+          </div>
+        </div>
+
+        <div class="pkg-card vodafone">
+          <div>
+            <div class="pkg-title">فليكس 100</div>
+            <div class="pkg-sub">تفعيل ومتابعة شهرية</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">تواصل للسعر</span></div>
+            <button class="order-btn btn-vodafone" onclick="openOrder('فودافون فليكس', 'باقة فليكس 100', 'حسب العرض الحالي')">اطلب الباقة</button>
+          </div>
+        </div>
+
+        <div class="pkg-card vodafone">
+          <div>
+            <div class="pkg-title">فليكس 150</div>
+            <div class="pkg-sub">تفعيل ومتابعة شهرية</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">تواصل للسعر</span></div>
+            <button class="order-btn btn-vodafone" onclick="openOrder('فودافون فليكس', 'باقة فليكس 150', 'حسب العرض الحالي')">اطلب الباقة</button>
+          </div>
+        </div>
+
+        <div class="pkg-card vodafone">
+          <div>
+            <div class="pkg-title">فليكس 260</div>
+            <div class="pkg-sub">تفعيل ومتابعة شهرية</div>
+          </div>
+          <div>
+            <div class="pkg-price-box"><span class="pkg-price">تواصل للسعر</span></div>
+            <button class="order-btn btn-vodafone" onclick="openOrder('فودافون فليكس', 'باقة فليكس 260', 'حسب العرض الحالي')">اطلب الباقة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="conditions-box vodafone-cond">
+        <h4>⚠️ شروط تفعيل باقات فودافون فليكس:</h4>
+        <ul>
+          <li>• ألا يكون على الرقم أي مديونية (سلفني شكراً أو مستحقات سابقة).</li>
+          <li>• التفعيل يتم عن طريق <strong>الرقم وباسورد تطبيق أنا فودافون (Ana Vodafone)</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Landline Section -->
+    <section id="landline" class="section">
+      <div class="section-head">
+        <span class="section-badge badge-we">الإنترنت المنزلي</span>
+        <h3>باقات الإنترنت الأرضي (WE)</h3>
+        <p>شحن وتجديد باقات الإنترنت المنزلي</p>
+      </div>
+
+      <div class="paused-box">
+        <div class="paused-badge">متوقف مؤقتاً</div>
+        <p>قسم الإنترنت الأرضي متوقف حالياً عن استقبال الطلبات وسيتم تفعيله قريباً.</p>
+        <p style="margin-top:6px; font-weight:700;">للاستفسار عن موعد التفعيل تواصل معنا على واتساب: <a href="https://wa.me/201012501131" target="_blank" style="color:#0f766e;">01012501131</a></p>
       </div>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400">
-    <p class="font-bold text-white text-sm mb-1">أبو مليكة لخدمات المحمول والإنترنت</p>
-    <p>للتواصل المباشر والواتساب: <a href="https://wa.me/201012501131" class="text-emerald-400 font-bold">01012501131</a></p>
+  <footer>
+    <p><strong>أبو مليكة لخدمات المحمول والإنترنت</strong></p>
+    <p style="margin-top:4px;">للتواصل المباشر والواتساب: <a href="https://wa.me/201012501131" target="_blank">01012501131</a></p>
   </footer>
 
   <!-- Order Modal -->
-  <div id="orderModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
-      <button type="button" onclick="closeOrderModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-xl font-bold w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
-        ✕
-      </button>
-      <h4 class="text-lg font-black text-white mb-1">تأكيد طلب الباقة</h4>
-      <p class="text-xs text-slate-400 mb-4">أدخل بياناتك وسيتم تحويلك مباشرة إلى واتساب أبو مليكة لإرسال الطلب جاهزاً.</p>
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+      <h4>تأكيد طلب الباقة</h4>
+      <p class="modal-desc">أدخل بياناتك وسيتم تحويلك مباشرة إلى واتساب أبو مليكة لإرسال الطلب جاهزاً.</p>
 
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 mb-4 space-y-1 text-sm">
-        <div class="flex justify-between">
-          <span class="text-slate-400">الشبكة / القسم:</span>
-          <span id="modalNetwork" class="font-bold text-emerald-400"></span>
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>الشبكة / القسم:</span>
+          <span id="modalNetwork">-</span>
         </div>
-        <div class="flex justify-between">
-          <span class="text-slate-400">الباقة المختارة:</span>
-          <span id="modalPackage" class="font-bold text-white"></span>
+        <div class="summary-row">
+          <span>الباقة المختارة:</span>
+          <span id="modalPackage">-</span>
         </div>
-        <div class="flex justify-between">
-          <span class="text-slate-400">السعر:</span>
-          <span id="modalPrice" class="font-black text-amber-400"></span>
+        <div class="summary-row">
+          <span>السعر:</span>
+          <span id="modalPrice">-</span>
         </div>
       </div>
 
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">الاسم بالكامل</label>
-          <input type="text" id="custName" oninput="updateWhatsAppLink()" placeholder="اكتب اسمك هنا..."
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">رقم الموبايل المراد تفعيل الباقة عليه</label>
-          <input type="tel" id="custPhone" oninput="updateWhatsAppLink()" placeholder="01xxxxxxxxx"
-                 class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500 text-left" dir="ltr" />
-        </div>
-        <p id="formError" class="text-xs text-red-400 hidden font-bold">⚠️ برجاء كتابة الاسم ورقم الموبايل أولاً.</p>
-
-        <a id="waConfirmBtn"
-           href="javascript:void(0)"
-           onclick="return handleWhatsAppSubmit(event)"
-           class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg transition cursor-pointer mt-2">
-          <span>✅ تأكيد وإرسال الطلب عبر واتساب</span>
-        </a>
+      <div class="form-group">
+        <label for="custName">الاسم بالكامل</label>
+        <input type="text" id="custName" placeholder="اكتب اسمك هنا" />
       </div>
+
+      <div class="form-group">
+        <label for="custPhone">رقم الموبايل المراد تفعيل الباقة عليه</label>
+        <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" />
+      </div>
+
+      <div class="error-msg" id="modalError">⚠️ برجاء كتابة الاسم ورقم الموبايل أولاً.</div>
+
+      <button class="whatsapp-submit" onclick="sendWhatsApp()">✅ تأكيد وإرسال الطلب عبر واتساب</button>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "201012501131";
-
-    const etisalatData = {
-      "1": [
-        { name: "باقة 20 جيجا + دقائق", details: "تجديد يوم 1 في الشهر", price: "250 جنيه" },
-        { name: "باقة 30 جيجا + دقائق", details: "تجديد يوم 1 في الشهر", price: "320 جنيه" },
-        { name: "باقة 40 جيجا + دقائق", details: "تجديد يوم 1 في الشهر", price: "410 جنيه" },
-        { name: "باقة 50 جيجا + دقائق", details: "تجديد يوم 1 في الشهر", price: "490 جنيه" },
-        { name: "باقة 65 جيجا + دقائق", details: "تجديد يوم 1 في الشهر", price: "580 جنيه" }
-      ],
-      "15": [
-        { name: "باقة 20 جيجا + دقائق", details: "تجديد يوم 15 في الشهر", price: "230 جنيه" },
-        { name: "باقة 30 جيجا + دقائق", details: "تجديد يوم 15 في الشهر", price: "300 جنيه" },
-        { name: "باقة 40 جيجا + دقائق", details: "تجديد يوم 15 في الشهر", price: "390 جنيه" },
-        { name: "باقة 50 جيجا + دقائق", details: "تجديد يوم 15 في الشهر", price: "475 جنيه" },
-        { name: "باقة 65 جيجا + دقائق", details: "تجديد يوم 15 في الشهر", price: "580 جنيه" }
-      ]
-    };
-
-    const weData = [
-      { name: "20 جيجا + 1500 دقيقة", details: "لكل الشبكات - شاملة الضريبة", price: "285 جنيه" },
-      { name: "30 جيجا + 1500 دقيقة", details: "لكل الشبكات - شاملة الضريبة", price: "335 جنيه" },
-      { name: "40 جيجا + 2000 دقيقة", details: "لكل الشبكات - شاملة الضريبة", price: "425 جنيه" },
-      { name: "50 جيجا + 2000 دقيقة", details: "لكل الشبكات - شاملة الضريبة", price: "500 جنيه" }
+    const etisalatPackages = [
+      { data: '10 جيجا', mins: '+ 1000 دقيقة', price: '230 جنيه', isNew: true },
+      { data: '15 جيجا', mins: '+ 1200 دقيقة', price: '280 جنيه', isNew: true },
+      { data: '20 جيجا', mins: '+ 1500 دقيقة', price: '320 جنيه', isNew: false },
+      { data: '30 جيجا', mins: '+ 1500 دقيقة', price: '390 جنيه', isNew: false },
+      { data: '35 جيجا', mins: '+ 1500 دقيقة', price: '420 جنيه', isNew: false },
+      { data: '40 جيجا', mins: '+ 1500 دقيقة', price: '490 جنيه', isNew: false },
+      { data: '50 جيجا', mins: '+ 1500 دقيقة', price: '580 جنيه', isNew: false }
     ];
 
-    const vodafoneData = [
-      { name: "باقة 5,200 فليكس", details: "بدون مديونية - التفعيل بالرقم وباسورد أنا فودافون", price: "120 جنيه" },
-      { name: "باقة 10,400 فليكس", details: "بدون مديونية - التفعيل بالرقم وباسورد أنا فودافون", price: "230 جنيه" }
-    ];
+    let currentEtisalatDay = '15';
+    let selectedOrder = { network: '', pkg: '', price: '' };
 
-    let currentEtisalatDay = "1";
-    let selectedOrder = { network: "", pkg: "", price: "" };
+    function renderEtisalat() {
+      const grid = document.getElementById('etisalat-grid');
+      const dayLabel = currentEtisalatDay === '15' ? 'تجديد يوم 15' : 'تجديد يوم 1';
 
-    function renderCards(containerId, items, networkLabel, accentClass) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = items.map(item => `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between card-hover">
+      grid.innerHTML = etisalatPackages.map(p => `
+        <div class="pkg-card etisalat">
+          ${p.isNew ? '<span class="pkg-tag">جديد</span>' : ''}
           <div>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md ${accentClass}">${networkLabel}</span>
-            <h4 class="text-lg font-black text-white mt-2.5">${item.name}</h4>
-            <p class="text-xs text-slate-400 mt-1">${item.details}</p>
+            <div class="pkg-title">${p.data}</div>
+            <div class="pkg-sub">${p.mins}</div>
           </div>
-          <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
-            <div>
-              <span class="text-[11px] text-slate-400 block">السعر</span>
-              <span class="text-xl font-black text-emerald-400">${item.price}</span>
+          <div>
+            <div class="pkg-price-box">
+              <span class="pkg-price">${p.price}</span>
             </div>
-            <button type="button"
-                    onclick="openOrderModal('${networkLabel}', '${item.name} (${item.details})', '${item.price}')"
-                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
-              اطلب الآن
+            <button class="order-btn btn-etisalat" onclick="openOrder('اتصالات (${dayLabel})', '${p.data} ${p.mins}', '${p.price}')">
+              اطلب الباقة (${dayLabel})
             </button>
           </div>
         </div>
-      `).join("");
+      `).join('');
     }
 
     function switchEtisalat(day) {
       currentEtisalatDay = day;
-      document.getElementById("btn-eti-1").classList.toggle("active", day === "1");
-      document.getElementById("btn-eti-15").classList.toggle("active", day === "15");
-      renderCards("etisalat-cards", etisalatData[day], `اتصالات (تجديد يوم ${day})`, "bg-lime-500/20 text-lime-300");
+      document.getElementById('tab-15').classList.toggle('active', day === '15');
+      document.getElementById('tab-1').classList.toggle('active', day === '1');
+      renderEtisalat();
     }
 
-    function openOrderModal(network, pkg, price) {
+    function openOrder(network, pkg, price) {
       selectedOrder = { network, pkg, price };
-      document.getElementById("modalNetwork").textContent = network;
-      document.getElementById("modalPackage").textContent = pkg;
-      document.getElementById("modalPrice").textContent = price;
-      document.getElementById("formError").classList.add("hidden");
-      document.getElementById("orderModal").classList.remove("hidden");
-      updateWhatsAppLink();
+      document.getElementById('modalNetwork').textContent = network;
+      document.getElementById('modalPackage').textContent = pkg;
+      document.getElementById('modalPrice').textContent = price;
+      document.getElementById('modalError').style.display = 'none';
+      document.getElementById('orderModal').classList.add('open');
     }
 
-    function closeOrderModal() {
-      document.getElementById("orderModal").classList.add("hidden");
+    function closeModal() {
+      document.getElementById('orderModal').classList.remove('open');
     }
 
-    function buildWhatsAppUrl() {
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const message =
-        `السلام عليكم أبو مليكة، أرغب في تفعيل الباقة التالية:\n` +
-        `• الشبكة: ${selectedOrder.network}\n` +
-        `• الباقة: ${selectedOrder.pkg}\n` +
-        `• السعر: ${selectedOrder.price}\n` +
-        `• الاسم: ${name}\n` +
-        `• رقم الخط: ${phone}`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    }
+    function sendWhatsApp() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const err = document.getElementById('modalError');
 
-    function updateWhatsAppLink() {
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const btn = document.getElementById("waConfirmBtn");
-      if (name && phone) {
-        btn.setAttribute("href", buildWhatsAppUrl());
-        document.getElementById("formError").classList.add("hidden");
-      } else {
-        btn.setAttribute("href", "javascript:void(0)");
-      }
-    }
-
-    function handleWhatsAppSubmit(e) {
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
       if (!name || !phone) {
-        e.preventDefault();
-        document.getElementById("formError").classList.remove("hidden");
-        return false;
+        err.style.display = 'block';
+        return;
       }
-      e.preventDefault();
-      const url = buildWhatsAppUrl();
-      window.location.href = url;
-      return false;
+
+      err.style.display = 'none';
+      const msg = `السلام عليكم أبو مليكة، أرغب في طلب باقة:%0A` +
+                  `• القسم: ${selectedOrder.network}%0A` +
+                  `• الباقة: ${selectedOrder.pkg}%0A` +
+                  `• السعر: ${selectedOrder.price}%0A` +
+                  `• الاسم: ${name}%0A` +
+                  `• الرقم: ${phone}`;
+
+      window.open(`https://wa.me/201012501131?text=${msg}`, '_blank');
+      closeModal();
     }
 
-    // Initialize sections
-    switchEtisalat("1");
-    renderCards("we-cards", weData, "باقات خطوط WE", "bg-purple-500/20 text-purple-300");
-    renderCards("vodafone-cards", vodafoneData, "فودافون فليكس", "bg-red-500/20 text-red-300");
+    // Initialize default view on day 15
+    renderEtisalat();
   </script>
 </body>
 </html>
